@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta de indicadores de ameaça no AlienVault OTX">
+    <title>Painel de Inteligência de Ameaças</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/estilo.css') }}">
+</head>
+<body>
+    <header class="cabecalho">
+        <img class="logo-contego"
+             src="{{ url_for('static', path='/imagens/logo-contego.svg') }}"
+             alt="Contego Security">
+        <div>
+            <p class="rotulo">CENTRAL DE ANÁLISE</p>
+            <h1>Painel de Inteligência de Ameaças</h1>
+            <p class="subtitulo">Consulte indicadores e analise evidências públicas do AlienVault OTX.</p>
+        </div>
+        <span class="status-fonte"><span class="ponto-status"></span> Fonte: AlienVault OTX</span>
+    </header>
+
+    <main>
+        <section class="painel-consulta" aria-labelledby="titulo-consulta">
+            <div class="titulo-secao">
+                <div>
+                    <p class="rotulo">NOVA ANÁLISE</p>
+                    <h2 id="titulo-consulta">Consultar indicador</h2>
+                </div>
+                <span class="atalho">IP · DOMÍNIO · HASH</span>
+            </div>
+
+            <form id="formulario-consulta">
+                <label for="tipo">Tipo do indicador</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="ip">Endereço IP</option>
+                    <option value="dominio">Domínio</option>
+                    <option value="hash">Hash de arquivo</option>
+                </select>
+
+                <label for="valor">Indicador</label>
+                <div class="campo-acao">
+                    <input id="valor" name="valor" required maxlength="253"
+                           placeholder="Ex.: 8.8.8.8" autocomplete="off" spellcheck="false">
+                    <button type="submit" id="botao-consultar">Consultar</button>
+                </div>
+                <p class="ajuda" id="ajuda-campo">Informe um endereço IPv4 ou IPv6.</p>
+            </form>
+
+            <div id="mensagem" class="mensagem" role="alert" hidden></div>
+            <article id="resultado" class="resultado" aria-live="polite" hidden></article>
+        </section>
+
+        <section class="painel-historico" aria-labelledby="titulo-historico">
+            <div class="titulo-secao">
+                <div>
+                    <p class="rotulo">REGISTROS LOCAIS</p>
+                    <h2 id="titulo-historico">Histórico de consultas</h2>
+                </div>
+                <button type="button" class="botao-secundario" id="atualizar-historico">Atualizar</button>
+            </div>
+            <div id="historico" class="historico" aria-live="polite">
+                <p class="estado-vazio">Carregando histórico...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Projeto desenvolvido para o desafio técnico da Contego.</span>
+        <span>Dados fornecidos pelo AlienVault OTX.</span>
+    </footer>
+
+    <script src="{{ url_for('static', path='/js/painel.js') }}" defer></script>
+</body>
+</html>
