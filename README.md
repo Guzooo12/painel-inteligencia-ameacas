@@ -42,7 +42,7 @@ A chave do OTX é obrigatória. A chave do Gemini é opcional.
 
 ### 5. Configurar o `.env`
 
-Crie um arquivo chamado `.env` na raiz do projeto, foi criado o .env.example para entendimento de como ficará o .env:
+Crie um arquivo chamado `.env` na raiz do projeto. Use o `.env.example` como referência:
 
 ```env
 OTX_API_KEY=sua_chave_otx
@@ -167,4 +167,3 @@ O texto é apenas um apoio para leitura. As evidências objetivas continuam vis�
 O FastAPI permite no máximo cinco briefings por IP a cada minuto e exige um intervalo de 30 segundos para o mesmo IP gerar novamente o briefing da mesma consulta.
 
 Quando o limite é atingido, a API responde com HTTP `429` e uma mensagem amigável informando o tempo aproximado de espera.
-

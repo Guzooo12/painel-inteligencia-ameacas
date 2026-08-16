@@ -14,16 +14,16 @@ from app.services.consulta import ServicoConsulta
 from app.services.limite_briefing import LimitadorBriefing
 
 
-rotas = APIRouter(prefix="/api/consultas", tags=["Consultas"]) #Faz as rotas da API de consultas serem agrupadas sob o prefixo "/api/consultas" e categorizadas com a tag "Consultas" para documentação e organização.
-configuracoes_iniciais = get_settings() #puxa as configurações iniciais do arquivo config no core para iniciar as configurações
-limitador_briefing = LimitadorBriefing( #limata o uso de briefing
+rotas = APIRouter(prefix="/api/consultas", tags=["Consultas"])
+configuracoes_iniciais = get_settings()
+limitador_briefing = LimitadorBriefing(
     limite_por_minuto=configuracoes_iniciais.briefing_limite_por_minuto,
     intervalo_consulta_segundos=configuracoes_iniciais.briefing_intervalo_segundos,
 )
 
 
-def obter_servico_consulta( #função para obter serviço de consulta
-    sessao: Annotated[Session, Depends(obter_sessao)], #annotated é usado como anotação, usado para fornecer informações adicionais sobre o tipo de dado, nesse caso, a sessão do banco de dados é obtida através da dependência "obter_sessao"
+def obter_servico_consulta(
+    sessao: Annotated[Session, Depends(obter_sessao)],
     configuracoes: Annotated[Settings, Depends(get_settings)],
 ) -> ServicoConsulta:
     return ServicoConsulta(
@@ -32,7 +32,7 @@ def obter_servico_consulta( #função para obter serviço de consulta
     )
 
 
-@rotas.post("", response_model=ConsultaResultado, status_code=status.HTTP_201_CREATED) #post para criar uma consulta, vai ser usado para solicitar na api algum dominio, ip ou hash e vai retornar o resultado da consulta
+@rotas.post("", response_model=ConsultaResultado, status_code=status.HTTP_201_CREATED)
 def consultar_indicador(
     entrada: ConsultaEntrada,
     servico: Annotated[ServicoConsulta, Depends(obter_servico_consulta)],
@@ -40,7 +40,7 @@ def consultar_indicador(
     return servico.consultar(entrada)
 
 
-@rotas.get("", response_model=list[ConsultaResultado]) #get para listar as consultas feitas, vai retornar uma lista de resultados de consultas
+@rotas.get("", response_model=list[ConsultaResultado])
 def listar_consultas(
     sessao: Annotated[Session, Depends(obter_sessao)],
     limite: Annotated[int, Query(ge=1, le=100)] = 50,
@@ -48,7 +48,7 @@ def listar_consultas(
     return RepositorioConsultas(sessao).listar(limite)
 
 
-@rotas.get("/{consulta_id}", response_model=ConsultaResultado) #get para obter uma consulta específica pelo seu ID, vai retornar o resultado da consulta correspondente ao ID fornecido
+@rotas.get("/{consulta_id}", response_model=ConsultaResultado)
 def obter_consulta(
     consulta_id: int,
     sessao: Annotated[Session, Depends(obter_sessao)],
@@ -56,7 +56,7 @@ def obter_consulta(
     return RepositorioConsultas(sessao).obter(consulta_id)
 
 
-@rotas.post("/{consulta_id}/briefing", response_model=BriefingResultado) #post para gerar um briefing de uma consulta específica pelo seu ID, vai retornar o resultado do briefing correspondente ao ID fornecido
+@rotas.post("/{consulta_id}/briefing", response_model=BriefingResultado)
 def gerar_briefing(
     consulta_id: int,
     request: Request,
